@@ -10,5 +10,5 @@ for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
   const lines = readFileSync(path, 'utf8').split('\n').map((line) => [...line].sort(() => -1).join(''));
   const out = '/output/' + name.slice(0, -2) + 'out';
-      writeFileSync(out, lines.at(-1) ? lines.join('\n') + '\n' : lines.join('\n'));
+  writeFileSync(out, lines.at(-1) ? lines.join('\n') + '\n' : lines.join('\n'));
 }
